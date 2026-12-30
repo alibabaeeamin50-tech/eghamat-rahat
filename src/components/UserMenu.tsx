@@ -10,7 +10,7 @@ type UserMenuProps = {
 function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   if (parts.length === 0) return '؟'
-  if (parts.length === 1) return parts[0].slice(0, 1)
+  if (parts.length === 1) return parts[0].slice(0, 2)
   return `${parts[0].slice(0, 1)}${parts[1].slice(0, 1)}`
 }
 
@@ -42,29 +42,32 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
   }, [isOpen])
 
   return (
-    <div className="user-menu" ref={rootRef}>
+    <div className="usermenu" ref={rootRef}>
       <button
         type="button"
-        className="user-menu__btn header__desktop-only"
+        className="usermenu__trigger header__desktop-only"
         onClick={() => setOpen((current) => !current)}
         aria-haspopup="menu"
         aria-expanded={isOpen}
       >
         <span className="avatar avatar--sm">{initialsOf(user.name)}</span>
-        <span className="user-menu__name">{user.name}</span>
-        <Icon name="chevronDown" size={16} />
+        <span className="usermenu__name">{user.name}</span>
+        <Icon name="chevronDown" />
       </button>
 
       {isOpen && (
-        <div className="user-menu__pop" role="menu">
-          <div className="user-menu__identity">
-            <strong>{user.name}</strong>
-            <span>{user.email}</span>
+        <div className="usermenu__pop" role="menu">
+          <div className="usermenu__head">
+            <span className="avatar avatar--sm">{initialsOf(user.name)}</span>
+            <span>
+              <strong>{user.name}</strong>
+              <span dir="ltr">{user.email}</span>
+            </span>
           </div>
-          <div className="user-menu__divider" />
+
           <button
             type="button"
-            className="btn btn--ghost btn--sm"
+            className="usermenu__item usermenu__item--danger"
             role="menuitem"
             onClick={() => {
               setOpen(false)
